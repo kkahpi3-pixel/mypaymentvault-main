@@ -1,12 +1,8 @@
-# Fly.io configuration for MyPaymentVault
 app = "mypaymentvault-main"
 primary_region = "sin"
 
 [build]
   image = "node:22-alpine"
-
-[build.args]
-  NODE_ENV = "production"
 
 [env]
   NODE_ENV = "production"
@@ -15,12 +11,6 @@ primary_region = "sin"
 [[services]]
   protocol = "tcp"
   internal_port = 8080
-  processes = ["app"]
-
-  [services.concurrency]
-    type = "connections"
-    hard_limit = 1000
-    soft_limit = 850
 
   [[services.ports]]
     port = 80
@@ -30,12 +20,3 @@ primary_region = "sin"
   [[services.ports]]
     port = 443
     handlers = ["tls", "http"]
-
-[checks]
-  [checks.alive]
-    type = "http"
-    interval = "10s"
-    timeout = "5s"
-    grace_period = "30s"
-    method = "get"
-    path = "/"
