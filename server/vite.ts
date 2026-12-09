@@ -71,9 +71,12 @@ export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
 
   if (!fs.existsSync(distPath)) {
-    throw new Error(
-      `Could not find the build directory: ${distPath}, make sure to build the client first`,
-    );
+    log(`Warning: build directory not found at ${distPath}`);
+    // In production, still serve something if dist doesn't exist
+    app.use("*", (_req, res) => {
+      res.status(503).json({ error: "Application is not built yet. Run npm run build." });
+    });
+    return;
   }
 
   app.use(express.static(distPath));
