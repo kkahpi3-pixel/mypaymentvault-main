@@ -1,10 +1,10 @@
-# fly.toml app configuration file generated for mypaymentvault-main on 2026-12-09T23:01:42Z
+# fly.toml app configuration file generated for mypaymentvault-main-k2lypg on 2026-12-10T00:06:52Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'mypaymentvault-main'
-primary_region = 'lax'
+app = 'mypaymentvault-main-k2lypg'
+primary_region = 'iad'
 
 [build]
   image = 'node:22-alpine'
@@ -35,6 +35,6 @@ primary_region = 'lax'
     handlers = ['tls', 'http']
 
 [[vm]]
-  memory = '1gb'
+  memory = '256mb'
   cpu_kind = 'shared'
   cpus = 1
